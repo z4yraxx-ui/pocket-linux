@@ -25,14 +25,7 @@
             android:resizeableActivity="true"
             android:windowSoftInputMode="stateHidden|adjustNothing"
             android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <intent-filter>
-                <category android:name="android.intent.category.SECONDARY_HOME" />
-            </intent-filter>
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/lorie_shortcuts" />
+            <!-- Sem filtro de LAUNCHER: a tela do desktop abre só pelo app (DesktopSession), sem ícone próprio. -->
         </activity>
         <activity
             android:name=".MainActivity$MainActivityTagged"
