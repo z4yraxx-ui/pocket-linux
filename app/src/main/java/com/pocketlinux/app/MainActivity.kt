@@ -88,7 +88,9 @@ fun PocketLinuxApp() {
     val update by PocketSession.updateState.collectAsState()
     val view = LocalView.current
     val hermesInstall by HermesSession.state.collectAsState()
-    val keepOn = install is InstallState.Working || update.isBusy() || hermesInstall is HermesState.Installing
+    val devRun by DevSession.state.collectAsState()
+    val keepOn = install is InstallState.Working || update.isBusy() ||
+        hermesInstall is HermesState.Installing || devRun is DevState.Running
     DisposableEffect(keepOn) {
         view.keepScreenOn = keepOn
         onDispose { view.keepScreenOn = false }
@@ -124,6 +126,7 @@ private fun HomeScreen(onOpenTerminal: () -> Unit, onOpenDiagnostics: () -> Unit
     val update by PocketSession.updateState.collectAsState()
     val desktop by DesktopSession.state.collectAsState()
     val hermes by HermesSession.state.collectAsState()
+    val dev by DevSession.state.collectAsState()
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     var confirmDelete by remember { mutableStateOf(false) }
@@ -303,6 +306,12 @@ private fun HomeScreen(onOpenTerminal: () -> Unit, onOpenDiagnostics: () -> Unit
                 onCopyLog = { clipboard.setText(AnnotatedString(HermesSession.fullLog())) },
                 onDismissError = { HermesSession.dismissFailure() }
             )
+            DevCard(
+                state = dev,
+                onRun = { DevSession.run() },
+                onCopyLog = { clipboard.setText(AnnotatedString(DevSession.fullLog())) },
+                onDismiss = { DevSession.dismiss() }
+            )
         }
 
         Text("Acesso rápido", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
@@ -331,7 +340,7 @@ private fun HomeScreen(onOpenTerminal: () -> Unit, onOpenDiagnostics: () -> Unit
         }
 
         Spacer(Modifier.weight(1f))
-        Text("PocketLinux ${BuildConfig.VERSION_NAME} • fase 4 (Hermes)", color = Muted, fontSize = 11.sp)
+        Text("PocketLinux ${BuildConfig.VERSION_NAME} • fase 5 (protótipo dev)", color = Muted, fontSize = 11.sp)
     }
 
     UpdateDialog(onOpenTerminal = onOpenTerminal)

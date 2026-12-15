@@ -56,9 +56,10 @@ object PocketSession {
         _isRunning,
         _updateState,
         DesktopSession.state,
-        HermesSession.state
-    ) { running, update, desktop, hermes ->
-        running || update.isBusy() || desktop.isBusy() || hermes.isBusy()
+        HermesSession.state,
+        DevSession.state
+    ) { running, update, desktop, hermes, dev ->
+        running || update.isBusy() || desktop.isBusy() || hermes.isBusy() || dev.isBusy()
     }
 
     /** Vira verdadeiro se o PRoot só funcionou sem seccomp; comandos avulsos seguem o mesmo modo. */
