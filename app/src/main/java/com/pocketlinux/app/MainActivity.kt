@@ -308,7 +308,8 @@ private fun HomeScreen(onOpenTerminal: () -> Unit, onOpenDiagnostics: () -> Unit
             )
             DevCard(
                 state = dev,
-                onRun = { DevSession.run() },
+                onRun = { DevSession.run(context) },
+                onRunGraphics = { DevSession.runGraphics(context) },
                 onCopyLog = { clipboard.setText(AnnotatedString(DevSession.fullLog())) },
                 onDismiss = { DevSession.dismiss() }
             )

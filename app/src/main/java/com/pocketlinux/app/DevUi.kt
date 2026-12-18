@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 internal fun DevCard(
     state: DevState,
     onRun: () -> Unit,
+    onRunGraphics: () -> Unit,
     onCopyLog: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -62,6 +63,9 @@ internal fun DevCard(
                         fontSize = 13.sp
                     )
                     Button(onClick = onRun, modifier = Modifier.fillMaxWidth()) { Text("Compilar e rodar exemplo") }
+                    OutlinedButton(onClick = onRunGraphics, modifier = Modifier.fillMaxWidth()) {
+                        Text("Teste gráfico (triângulo)")
+                    }
                 }
 
                 is DevState.Running -> {
