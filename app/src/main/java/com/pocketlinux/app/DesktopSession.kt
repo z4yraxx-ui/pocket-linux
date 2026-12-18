@@ -115,6 +115,18 @@ object DesktopSession {
         _state.value = DesktopState.Stopped
     }
 
+    /**
+     * Sobe só o servidor X e a tela, sem o LXQt, para os programas próprios do app (ex.: teste gráfico).
+     * Devolve null se deu certo, ou a mensagem de erro.
+     */
+    suspend fun serverForApps(context: Context): String? {
+        val app = context.applicationContext
+        if (xServer?.isAlive == true) return null
+        stopRequested = false
+        bringUp(app, withDesktop = false)
+        return (_state.value as? DesktopState.Failed)?.message
+    }
+
     private fun killProcesses() {
         session?.destroyForcibly()
         xServer?.destroyForcibly()
@@ -153,7 +165,7 @@ object DesktopSession {
 
     // ---------- subida ----------
 
-    private suspend fun bringUp(app: Context) {
+    private suspend fun bringUp(app: Context, withDesktop: Boolean = true) {
         val paths = PocketSession.paths
         val rootfs = paths.rootfsDir
         if (!paths.installedMarker.exists()) return fail(app, "Instale o Debian primeiro.")
@@ -238,6 +250,12 @@ object DesktopSession {
         // 2) tela
         _state.value = DesktopState.Starting("Abrindo a tela")
         showScreen(app)
+
+        if (!withDesktop) {
+            // só o servidor X e a tela: os programas próprios se conectam a ele
+            _state.value = DesktopState.Stopped
+            return
+        }
 
         // 3) LXQt dentro do Debian, como usuário comum, apontando para o servidor X
         _state.value = DesktopState.Starting("Iniciando o LXQt")
