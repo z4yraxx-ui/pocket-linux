@@ -98,7 +98,10 @@ internal fun DevCard(
                                 .padding(12.dp)
                         )
                     }
-                    Button(onClick = onRun, modifier = Modifier.fillMaxWidth()) { Text("Rodar de novo") }
+                    Button(onClick = onRun, modifier = Modifier.fillMaxWidth()) { Text("Rodar exemplo de novo") }
+                    OutlinedButton(onClick = onRunGraphics, modifier = Modifier.fillMaxWidth()) {
+                        Text("Teste gráfico (triângulo)")
+                    }
                     OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) { Text("Fechar resultado") }
                 }
 
@@ -110,6 +113,9 @@ internal fun DevCard(
                         fontFamily = FontFamily.Monospace
                     )
                     Button(onClick = onRun, modifier = Modifier.fillMaxWidth()) { Text("Tentar de novo") }
+                    OutlinedButton(onClick = onRunGraphics, modifier = Modifier.fillMaxWidth()) {
+                        Text("Teste gráfico (triângulo)")
+                    }
                     TextButton(onClick = onCopyLog) { Text("Copiar log completo", color = Mint) }
                     TextButton(onClick = onDismiss) { Text("Fechar aviso", color = Muted) }
                 }
