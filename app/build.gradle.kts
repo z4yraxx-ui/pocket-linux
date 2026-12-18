@@ -40,6 +40,28 @@ android {
         buildConfigField("String", "ROOTFS_REPO", "\"$rootfsRepo\"")
     }
 
+    // Chave fixa do projeto (segredos do GitHub): todo build é assinado pela mesma chave,
+    // então um APK novo instala por cima do anterior. Sem os segredos, usa a chave de depuração.
+    signingConfigs {
+        create("pl") {
+            val ks = System.getenv("PL_KEYSTORE_PATH")
+            if (!ks.isNullOrEmpty()) {
+                storeFile = file(ks)
+                storePassword = System.getenv("PL_STORE_PASSWORD")
+                keyAlias = System.getenv("PL_KEY_ALIAS")
+                keyPassword = System.getenv("PL_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("debug") {
+            if (!System.getenv("PL_KEYSTORE_PATH").isNullOrEmpty()) {
+                signingConfig = signingConfigs.getByName("pl")
+            }
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

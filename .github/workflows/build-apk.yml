@@ -8,6 +8,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      PL_STORE_PASSWORD: ${{ secrets.PL_STORE_PASSWORD }}
+      PL_KEY_PASSWORD: ${{ secrets.PL_KEY_PASSWORD }}
+      PL_KEY_ALIAS: ${{ secrets.PL_KEY_ALIAS }}
 
     steps:
       - name: Baixar repositorio (com os submódulos do servidor X)
@@ -35,6 +39,18 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
+      - name: Preparar a chave de assinatura (mesma em todos os builds)
+        env:
+          PL_KEYSTORE_B64: ${{ secrets.PL_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$PL_KEYSTORE_B64" ]; then
+            echo "$PL_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/pocketlinux.jks"
+            echo "PL_KEYSTORE_PATH=$RUNNER_TEMP/pocketlinux.jks" >> "$GITHUB_ENV"
+            echo "Chave fixa carregada."
+          else
+            echo "Sem chave fixa: o build usa a chave de depuração do runner."
+          fi
 
       - name: Compilar APK
         run: gradle assembleDebug --stacktrace "-ProotfsRepo=$GITHUB_REPOSITORY"
